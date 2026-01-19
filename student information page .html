@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal - Login & Information</title>
+
+  <style>
+    /* =================== GLOBAL STYLES =================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      margin: 0;
+    }
+
+    /* =================== LOGIN PAGE =================== */
+    .login-container {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 15px;
+      padding: 40px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .login-box button {
+      width: 100%;
+      background: #00bfa5;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .login-box button:hover {
+      background: #00796b;
+    }
+
+    .error {
+      color: #ffccbc;
+      font-size: 14px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* =================== DASHBOARD =================== */
+    .dashboard {
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      background: #00695c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    .student-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin: 40px auto;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+
+    .student-card {
+      background: white;
+      width: 270px;
+      border-radius: 15px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .student-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .student-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 5px;
+      background: linear-gradient(to right, #43cea2, #185a9d);
+    }
+
+    .student-card:hover::after {
+      content: "★";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: gold;
+      font-size: 22px;
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    .student-name {
+      color: #004d40;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .student-info p {
+      font-size: 14px;
+      color: #333;
+      margin: 4px 0;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 40px 0;
+    }
+
+    .page-link {
+      border: 1px solid #004d40;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #004d40;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .page-link:hover {
+      background: #004d40;
+      color: white;
+    }
+
+    .page-link.active {
+      background: #00796b;
+      color: white;
+    }
+
+    /* Floating Message */
+    .floating-message {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #004d40;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      animation: fadeIn 2s ease-in-out;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      font-size: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .student-card { width: 45%; }
+    }
+
+    @media (max-width: 768px) {
+      .student-card { width: 90%; }
+      .floating-message { font-size: 13px; padding: 10px 18px; }
+    }
+
+    @media (max-width: 480px) {
+      header { font-size: 18px; padding: 15px; }
+      .student-card { padding: 15px; }
+      .page-link { padding: 6px 10px; font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ LOGIN PAGE ============ -->
+  <div class="login-container" id="loginPage">
+    <div class="login-box">
+      <h2>Student Portal Login</h2>
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button onclick="login()">Login</button>
+      <div class="error" id="errorMsg">Invalid username or password</div>
+    </div>
+  </div>
+
+  <!-- ============ DASHBOARD PAGE ============ -->
+  <div class="dashboard" id="dashboardPage">
+    <header>
+      <h1>Student Information Portal</h1>
+    </header>
+
+    <section class="student-container">
+      <div class="student-card">
+        <div class="student-name">Aadhithya R</div>
+        <div class="student-info">
+          <p>Department: Computer Science</p>
+          <p>Year: 3rd Year</p>
+          <p>CGPA: 8.7</p>
+        </div>
+      </div>
+
+      <div class="student-card">
+        <div class="student-name">Kavya S</div>
+        <div class="student-info">
+          <p>Department: IT</p>
+          <p>Year: 2nd Year</p>
+          <p>CGPA: 9.1</p>
+        </div>
+      </div>
+
+      <div class="student-card">
+        <div class="student-name">Rohit M</div>
+        <div class="student-info">
+          <p>Department: ECE</p>
+          <p>Year: 4th Year</p>
+          <p>CGPA: 8.9</p>
+        </div>
+      </div>
+
+      <div class="student-card">
+        <div class="student-name">Divya K</div>
+        <div class="student-info">
+          <p>Department: Mechanical</p>
+          <p>Year: 1st Year</p>
+          <p>CGPA: 8.5</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pagination">
+      <a href="#" class="page-link">1</a>
+      <a href="#" class="page-link active">2</a>
+      <a href="#" class="page-link">3</a>
+      <a href="#" class="page-link">Next →</a>
+    </div>
+
+    <div class="floating-message">
+      💡 Tip: Hover over a card for animation!
+    </div>
+  </div>
+
+  <!-- ============ SIMPLE LOGIN SCRIPT ============ -->
+  <script>
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const error = document.getElementById("errorMsg");
+
+      if (user === "admin" && pass === "1234") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboardPage").style.display = "block";
+      } else {
+        error.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
